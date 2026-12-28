@@ -19,7 +19,7 @@ Browse, create, install, and manage PosterBoard wallpapers on iOS.
 
 Requires Xcode 26+ and a physical device on iOS/iPadOS 18.0 or later. Two sandbox escapes are built in and can be switched in Settings:
 
-- **hotd0g** (default) — iOS 15.0 – 27.3 (RC), no App Group needed. Supports optional tokens from the [blobswap](https://github.com/YangJiiii/blobswap) helper app, pasted in Settings.
+- **hotd0g** (default) — iOS 15.0 – 27.4 Beta 1, no App Group needed. Supports optional tokens from the [blobswap](https://github.com/YangJiiii/blobswap) helper app, pasted in Settings.
 - **worse_query** — iOS 26.0 or later; requires the App Group `group.$(PRODUCT_BUNDLE_IDENTIFIER)` in your provisioning profile.
 
 Open `placard.xcodeproj`, select your signing team, and build and run on your device.
