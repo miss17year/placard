@@ -38,10 +38,10 @@ enum WallpaperBrightnessSettings {
     static let enabledKey = "AutoBrightenWallpapersEnabled"
     static let strengthKey = "AutoBrightenWallpaperStrength"
 
-    /// Automatic brightening is on by default; users can switch it off in
-    /// Settings if they want the original dark look.
+    /// Brightening is opt-in: it stays off until the user turns it on in
+    /// Settings. When off, installed wallpapers are left exactly as packaged.
     static var isEnabled: Bool {
-        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? true
+        UserDefaults.standard.object(forKey: enabledKey) as? Bool ?? false
     }
 
     static var strength: WallpaperBrightnessStrength {

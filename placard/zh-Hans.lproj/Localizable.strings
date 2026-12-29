@@ -148,4 +148,4 @@
 "Light (186)" = "轻度（186）";
 "Standard (190)" = "标准（190）";
 "Strong (200)" = "强力（200）";
-"Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged." = "在安装时自动识别偏暗的 8-bit SDR 壁纸底色，柔和提亮到锁屏 Liquid Glass 高亮阈值附近，保持色相与饱和度；已经够亮的壁纸不会改动。";
+"Off by default. When turned on, lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. When off, wallpapers are installed completely unchanged." = "默认关闭。打开后才会识别偏暗的 8-bit SDR 壁纸底色，柔和提亮到锁屏 Liquid Glass 高亮阈值附近，保持色相与饱和度；关闭时壁纸保持原样安装，不做任何亮度修改。";

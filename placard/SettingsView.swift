@@ -7,7 +7,7 @@ struct PlacardSettingsView: View {
     @State private var tokenInput = ""
     @State private var tokenPaths: [String] = SandboxTokenStore.activeTokenPaths
     @State private var tokenMessage: String?
-    @AppStorage(WallpaperBrightnessSettings.enabledKey) private var autoBrightenEnabled = true
+    @AppStorage(WallpaperBrightnessSettings.enabledKey) private var autoBrightenEnabled = false
     @AppStorage(WallpaperBrightnessSettings.strengthKey) private var brightnessStrengthRaw = WallpaperBrightnessStrength.standard.rawValue
 
     private var availableBackends: [ExploitBackend] {
@@ -30,7 +30,7 @@ struct PlacardSettingsView: View {
                 } header: {
                     Text("Wallpaper Brightening")
                 } footer: {
-                    Text("Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged.")
+                    Text("Off by default. When turned on, lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. When off, wallpapers are installed completely unchanged.")
                 }
 
                 Section {

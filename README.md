@@ -11,7 +11,7 @@ Browse, create, install, and manage PosterBoard wallpapers on iOS.
 - View and delete installed wallpapers
 - English and Simplified Chinese
 - Automatic depth-effect repair (migrates legacy clock folder names on install)
-- Automatic dark-background brightening for the Lock Screen Liquid Glass highlight: lifts dark 8-bit SDR backgrounds to just above the trigger threshold while keeping hue and saturation; configurable in Settings with a toggle and Light / Standard / Strong strength
+- Optional dark-background brightening for the Lock Screen Liquid Glass highlight (off by default; enable in Settings → Wallpaper Brightening): lifts dark 8-bit SDR backgrounds to just above the trigger threshold while keeping hue and saturation, with Light / Standard / Strong strength; when off, wallpapers are installed completely unchanged
 
 <p align="center">
   <img src="docs/images/browse-custom.png" width="360" alt="Wallpaper browser">

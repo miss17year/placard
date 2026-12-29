@@ -148,4 +148,4 @@
 "Light (186)" = "Light (186)";
 "Standard (190)" = "Standard (190)";
 "Strong (200)" = "Strong (200)";
-"Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged." = "Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged.";
+"Off by default. When turned on, lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. When off, wallpapers are installed completely unchanged." = "Off by default. When turned on, lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. When off, wallpapers are installed completely unchanged.";
