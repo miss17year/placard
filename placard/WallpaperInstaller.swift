@@ -202,6 +202,8 @@ private actor WallpaperInstaller {
         let extractedURL = try extract(packageURL, into: workspace)
         let descriptorGroups = try findDescriptorGroups(in: extractedURL)
         guard !descriptorGroups.isEmpty else { throw InstallError.noDescriptors }
+        try prepareDepthEffect(in: descriptorGroups)
+        prepareBrightness(in: descriptorGroups)
         for descriptors in descriptorGroups.values.flatMap({ $0 })
             where shouldRandomizeIdentifier(in: descriptors) {
             try randomizeIdentifier(in: descriptors)
@@ -249,6 +251,8 @@ private actor WallpaperInstaller {
         let extractedURL = try extract(packageURL, into: workspace)
         let descriptorGroups = try findDescriptorGroups(in: extractedURL)
         guard !descriptorGroups.isEmpty else { throw InstallError.noDescriptors }
+        try prepareDepthEffect(in: descriptorGroups)
+        prepareBrightness(in: descriptorGroups)
         for descriptors in descriptorGroups.values.flatMap({ $0 })
             where shouldRandomizeIdentifier(in: descriptors) {
             try randomizeIdentifier(in: descriptors)
@@ -273,6 +277,38 @@ private actor WallpaperInstaller {
             paths: writtenPaths
         )
         #endif
+    }
+
+    /// Restores the Lock Screen depth effect for imported packages by renaming
+    /// the poster bundles `WallpaperKit` expects to be marked, before the
+    /// identifiers are randomized and the descriptors are written.
+    private func prepareDepthEffect(in descriptorGroups: [String: [URL]]) throws {
+        for descriptor in descriptorGroups.values.flatMap({ $0 }) {
+            let changes = try DepthEffectMigration.migrateClockDepthBundleNames(in: descriptor)
+            guard !changes.isEmpty else { continue }
+            installerLogger.notice(
+                "Depth effect repair in \(descriptor.lastPathComponent, privacy: .public): \(changes.joined(separator: ", "), privacy: .public)"
+            )
+        }
+    }
+
+    /// Gently brightens dark wallpaper backgrounds before writing them, so
+    /// 8-bit SDR wallpapers cross the Lock Screen Liquid Glass highlight
+    /// threshold without changing hue or saturation. Bright wallpapers stay
+    /// untouched, and a failure never blocks installing the original package.
+    private func prepareBrightness(in descriptorGroups: [String: [URL]]) {
+        guard WallpaperBrightnessSettings.isEnabled else { return }
+        let target = WallpaperBrightnessSettings.strength.targetBrightness
+        for descriptor in descriptorGroups.values.flatMap({ $0 }) {
+            let changes = WallpaperBrightnessAdjustment.adjustDarkBackground(
+                in: descriptor,
+                target: target
+            )
+            guard !changes.isEmpty else { continue }
+            installerLogger.notice(
+                "Brightness adjustment in \(descriptor.lastPathComponent, privacy: .public): \(changes.joined(separator: ", "), privacy: .public)"
+            )
+        }
     }
 
     private func copyImportedPackage(_ sourceURL: URL, into workspace: URL) throws -> URL {
@@ -593,6 +629,7 @@ enum InstallError: LocalizedError {
     case packageTooLarge
     case invalidPackage
     case noDescriptors
+    case depthEffectMigrationFailed
 
     var errorDescription: String? {
         switch self {
@@ -603,6 +640,7 @@ enum InstallError: LocalizedError {
         case .packageTooLarge: String(localized: "The wallpaper package is empty or too large.")
         case .invalidPackage: String(localized: "The wallpaper package is invalid or damaged.")
         case .noDescriptors: String(localized: "The wallpaper package contains no installable content.")
+        case .depthEffectMigrationFailed: String(localized: "The depth effect could not be prepared, so the wallpaper was not installed.")
         }
     }
 }

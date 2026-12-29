@@ -7,6 +7,8 @@ struct PlacardSettingsView: View {
     @State private var tokenInput = ""
     @State private var tokenPaths: [String] = SandboxTokenStore.activeTokenPaths
     @State private var tokenMessage: String?
+    @AppStorage(WallpaperBrightnessSettings.enabledKey) private var autoBrightenEnabled = true
+    @AppStorage(WallpaperBrightnessSettings.strengthKey) private var brightnessStrengthRaw = WallpaperBrightnessStrength.standard.rawValue
 
     private var availableBackends: [ExploitBackend] {
         let version = ProcessInfo.processInfo.operatingSystemVersion
@@ -16,6 +18,21 @@ struct PlacardSettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    Toggle("Auto Brighten Dark Wallpapers", isOn: $autoBrightenEnabled)
+                    if autoBrightenEnabled {
+                        Picker("Brightening Strength", selection: $brightnessStrengthRaw) {
+                            ForEach(WallpaperBrightnessStrength.allCases) { option in
+                                Text(option.title).tag(option.rawValue)
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Wallpaper Brightening")
+                } footer: {
+                    Text("Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged.")
+                }
+
                 Section {
                     Picker("Exploit", selection: $backend) {
                         ForEach(availableBackends) { option in

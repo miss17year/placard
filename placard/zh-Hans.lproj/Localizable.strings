@@ -139,3 +139,13 @@
 "Tokens cleared." = "令牌已清除。";
 "hotd0g could not grant access: %@" = "hotd0g 无法授权访问：%@";
 "Credits" = "致谢";
+
+"The depth effect could not be prepared, so the wallpaper was not installed." = "无法准备景深效果，壁纸未安装。";
+
+"Wallpaper Brightening" = "壁纸提亮";
+"Auto Brighten Dark Wallpapers" = "自动提亮偏暗壁纸";
+"Brightening Strength" = "提亮强度";
+"Light (186)" = "轻度（186）";
+"Standard (190)" = "标准（190）";
+"Strong (200)" = "强力（200）";
+"Lifts dark 8-bit SDR wallpaper backgrounds to just above the Lock Screen Liquid Glass highlight threshold, keeping hue and saturation. Bright wallpapers are left unchanged." = "在安装时自动识别偏暗的 8-bit SDR 壁纸底色，柔和提亮到锁屏 Liquid Glass 高亮阈值附近，保持色相与饱和度；已经够亮的壁纸不会改动。";

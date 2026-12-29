@@ -10,6 +10,8 @@ Browse, create, install, and manage PosterBoard wallpapers on iOS.
 - Create video wallpapers from clips up to 12 seconds
 - View and delete installed wallpapers
 - English and Simplified Chinese
+- Automatic depth-effect repair (migrates legacy clock folder names on install)
+- Automatic dark-background brightening for the Lock Screen Liquid Glass highlight: lifts dark 8-bit SDR backgrounds to just above the trigger threshold while keeping hue and saturation; configurable in Settings with a toggle and Light / Standard / Strong strength
 
 <p align="center">
   <img src="docs/images/browse-custom.png" width="360" alt="Wallpaper browser">
